@@ -1,2 +1,3 @@
-# cfdcrn-keroh2
-CFD-CRN Method for a Multi-Fuel Kerosene-H2 Burner
+# CFD-CRN Setup for a Kerosene-H2 Burner
+
+This source code will be available soon...
