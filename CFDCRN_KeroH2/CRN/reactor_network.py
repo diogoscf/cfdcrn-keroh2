@@ -1392,7 +1392,7 @@ class CRN_HOPE(logtools.LogClass):
         if psr_to_pfr_map is None:
             psr_to_pfr_map = {}
         outlet_reservoir = self._get_reservoir("outlet")
-        for r in subnet.reactors:  # TODO: pfrs?
+        for r in subnet.reactors:
             _: object
             for down_reactor, *_ in r.downstream:
                 # if both reactors are in the same PFR, skip connection (map only defined if not drawing full PFRs)
