@@ -1,0 +1,273 @@
+[project]
+name = "CFDCRN_KeroH2"
+description = "CFD-CRN Setup for a Kerosene-H2 Burner"
+authors = [{ name = "Diogo Fernandes", email = "contact@diogoscf.eu" }]
+requires-python = ">=3.14,<3.15"
+readme = "README.md"
+license = { file = "LICENSE" }
+dynamic = ["version"]
+dependencies = [
+    "cachetools>=7.1.6",
+    "cantera>=3.2.0",
+    "colorama>=0.4.6",
+    "coolprop>=8.0.0",
+    "cycler>=0.12.1",
+    "eigency>=5.0.1.0",
+    "frozendict>=2.4.7",
+    "graphviz>=0.21",
+    "h5py>=3.16.0",
+    "lazy-object-proxy>=1.12.0",
+    "matplotlib>=3.10.9",
+    "multiprocess>=0.70.19",
+    "numpy>=2.5.3",
+    "plotly>=6.8.0",
+    "pyinstrument>=5.1.3",
+    "scipy>=1.17.1",
+]
+
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.uv]
+package = true
+
+[tool.setuptools]
+packages = ["CFDCRN_KeroH2"]
+
+[tool.setuptools.dynamic]
+version = {attr = "CFDCRN_KeroH2.__version__"}
+
+[tool.pytest.ini_options]
+addopts = "--cov=CFDCRN_KeroH2 --cov-report=term-missing --cov-append"
+testpaths = [
+    "tests",
+]
+
+[tool.coverage.run]
+omit = [
+    "*/tmp_dev/*",
+]
+
+[tool.coverage.report]
+omit = ["__init__.py"]
+
+[tool.mypy]
+exclude = [
+    'tests',
+    'docs',
+    'tmp_dev',
+]
+strict = true
+strict_equality_for_none = true
+warn_unreachable = true
+warn_unused_configs = true
+follow_untyped_imports = true
+disallow_any_explicit = true
+disallow_any_expr = true
+disallow_any_unimported = true
+enable_error_code = [
+    "explicit-override",
+    "redundant-self",
+    "deprecated",
+    "redundant-expr",
+    "possibly-undefined",
+    "truthy-bool",
+    "truthy-iterable",
+    "ignore-without-code",
+    "unused-awaitable",
+    "mutable-override",
+    "exhaustive-match"
+]
+
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "warn"
+unsound-return-statement = "warn"
+unsound-yield = "warn"
+unsupported-dynamic-base = "warn"
+unsound-assignment = "ignore"
+undefined-reveal = "ignore"
+
+division-by-zero = "warn"
+possibly-missing-attribute = "warn"
+possibly-missing-import = "warn"
+dynamic-function-decorator-return = "warn"
+missing-override-decorator = "warn"
+
+[tool.ty.analysis]
+respect-type-ignore-comments = true
+strict-generic-narrowing = false
+strict-equality-semantics = true
+
+[tool.ty.terminal]
+error-on-warning = false
+output-format = "concise"
+
+[tool.ty.src]
+exclude = [
+    'tests',
+    'docs',
+    '*/tmp_dev',
+]
+
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+docstring-code-format = true
+docstring-code-line-length = "dynamic"
+
+[tool.ruff.lint]
+exclude = [
+    "__pycache__",
+    "docs",
+]
+extend-select = [
+    # "AIR",  # for apache stuff, not relevant
+    "ERA",
+    # "FAST",  # for fastapi, not relevant
+    "YTT",
+    "ANN",
+    # "ASYNC", # for async, not relevant
+    "S",
+    "BLE",
+    "FBT",
+    "B",
+    "A",
+    # "COM",  # far too annoying
+    "C4",
+    # "CPY",  # no need for copyright statements everywhere
+    "DTZ",
+    "T10",
+    # "DJ",  # not using django
+    # "EM", # I do not like these error msg rules
+    "EXE",
+    # "FIX",  # maybe useful in prod code, but we are deving so TODOs are everywhere
+    "FA",
+    "INT",
+    "ISC",
+    "ICN",
+    # "LOG",  # not using logging
+    # "G",  # not using logging
+    "INP",
+    "PIE",
+    "T20",
+    "PYI",
+    "PT",
+    "Q",
+    "RSE",
+    "RET",
+    "SLF",
+    "SIM",
+    "SLOT",
+    "TID",
+    # "TD",  # too complex TODOs for a one-man project
+    "TC",
+    "ARG",
+    "PTH",  # not a fan of pathlib syntax
+    "FLY",
+    "I",
+    # "C90",  # code complexity rules are too strict, and largely covered by pylint
+    "NPY",
+    # "PD",  # not using pandas
+    # "N",  # far too strict with naming
+    "PERF",
+    "E",
+    "W",
+    # "DOC",  # maybe one day I will make all docstrings good, but not yet
+    # "D",  # see above
+    "F",
+    "PGH",
+    "PL",
+    "UP",
+    "FURB",
+    "RUF",
+    "TRY"
+]
+
+ignore = [
+    "invalid-module-name",  # CFDCRN_KeroH2 is a perfectly acceptable name
+    "raise-vanilla-args",  # mostly seems to complain about ValueError, which I think is fine with a long message, no need for custom exceptions
+    "suspicious-pickle-import",  # safe since I only expect to import my own pickled objects
+    "suspicious-pickle-usage",  # see above
+    "noqa-comments",  # noqa is fine rather than ruff ignore, so it's easier to use other linters
+]
+
+preview = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**.py" = [
+    "ANN",  # typing -> not used in tests
+    "private-member-access",  # testing those members here, so must access!
+    "useless-comparison",  # often useful in tests to check exceptions
+    "useless-expression",  # see above
+    "numpy-legacy-random",  # numpy random safety -> not really important in tests
+    "no-self-use",  # not needed in tests
+    "too-many-positional-arguments",  # useful for pytest fixtures
+    "compare-to-empty-string",  # may want to check default behaviour in tests
+    "assert",  # useful in tests
+    "suspicious-non-cryptographic-random-usage",   # no need for safe random in tests
+    "magic-value-comparison",  # fine in tests, especially with stuff like shape = 2
+    # "D",  # docstrings are not important in tests
+]
+
+# ANN is typing -> not used in tmp_dev
+"*/tmp_dev/**.py" = [
+    "ANN",   # typing -> not used in tmp_dev
+    "print",  # temp dev files, there are print statements everywhere
+    "numpy-legacy-random",  # mostly for testing
+    "commented-out-code",  # guaranteed in temp dev
+    "magic-value-comparison",  # useful for tmp testing
+]
+
+
+[tool.ruff.lint.flake8-annotations]
+mypy-init-return = true
+
+[tool.ruff.lint.pylint]
+max-positional-args = 5  # this is the default, but overriden by max-args if not set explicitly
+max-args = 22  # default is 5 (curr max: 22 in layout_from_cfd)
+max-locals = 20  # default is 15 (curr max: 20 in CRN_layout.check_integrity and CRN_HOPE._draw_pfr)
+max-statements = 60  # default is 50 (curr max: 60 in CRN_inlet_params._massflows_from_fractions and load_or_gen_layout)
+max-branches = 35  # default is 12 (curr max: 35 in CRN_inlet_params._massflows_from_fractions)
+# max-statements-in-try = 5  # default is 5  (curr max: 5 in SubNetwork.steady_state)
+
+# [tool.pyright]
+# exclude = [
+#     "**/node_modules",
+#     "**/__pycache__",
+#     "**/.*",
+#     ".venv",
+#     '**/tests',
+#     '**/docs',
+#     '**/tmp_dev',
+# ]
+
+[dependency-groups]
+dev = [
+    "cantera>=3.2.0",
+    "coverage>=7",
+    "frozendict>=2.4.7",
+    "graphviz>=0.21",
+    "h5py>=3.16.0",
+    "h5py-stubs>=0.1.2",
+    "line-profiler>=5.0.2",
+    "matplotlib>=3.10.9",
+    "multiprocess-stubs>=0.1.0",
+    "mypy>=2.3.1",
+    "numpy>=2.4.6",
+    "objgraph>=3.7.0",
+    "plotly>=6.8.0",
+    "plotly-stubs>=0.1.3",
+    "psutil>=7.2.2",
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.4",
+    "scipy>=1.17.1",
+    "scipy-stubs>=1.17.1.5",
+    "ty>=0.0.101",
+    "types-colorama>=0.4.15.20260508",
+]
